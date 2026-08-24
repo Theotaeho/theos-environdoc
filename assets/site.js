@@ -1,6 +1,31 @@
 /* Taeho Kim — site behaviour. No dependencies.
-   Fades sections in once, on first scroll into view, and drives the filter
-   bar on the publications and research pages. Nothing else. */
+   Fades sections in once, on first scroll into view, drives the filter bar on
+   the publications and research pages, and runs the theme switch. */
+
+/* — theme switch — */
+/* The stored choice is applied by a small inline script in <head> so the page
+   never paints in the wrong theme first; this only handles the press. */
+(function () {
+  'use strict';
+
+  var btn = document.querySelector('.theme-toggle');
+  if (!btn) return;
+
+  function label(theme) {
+    var next = theme === 'light' ? 'dark' : 'light';
+    btn.setAttribute('aria-label', 'Switch to ' + next + ' mode');
+    btn.setAttribute('title', 'Switch to ' + next + ' mode');
+  }
+
+  label(document.documentElement.getAttribute('data-theme') || 'dark');
+
+  btn.addEventListener('click', function () {
+    var now = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', now);
+    try { localStorage.setItem('theme', now); } catch (e) { /* private mode */ }
+    label(now);
+  });
+})();
 
 /* — section filter — */
 (function () {

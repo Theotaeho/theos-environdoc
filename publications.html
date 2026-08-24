@@ -22,6 +22,8 @@
   <meta name="twitter:title" content="Publications | Taeho Kim">
   <meta name="twitter:description" content="Taeho Kim — Ecohydrologist and PhD candidate at the University of Michigan, working on ecohydrology, hydroclimatic extremes and ecosystem resilience.">
   <meta name="twitter:image" content="https://theotaeho.github.io/theos-environdoc/Figures/og-image.jpg">
+  <!-- Applied before first paint so the page never flashes the wrong theme. -->
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="page-publications">
@@ -40,6 +42,10 @@
         <a href="honors.html">Honors &amp; Awards</a>
         <a href="others.html">Others</a>
       </div>
+        <button type="button" class="theme-toggle" aria-label="Switch to light mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.2A9 9 0 1 1 10.8 3a7.2 7.2 0 0 0 10.2 10.2Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1.4v3.2M12 19.4v3.2M1.4 12h3.2M19.4 12h3.2M4.5 4.5l2.26 2.26M17.24 17.24l2.26 2.26M19.5 4.5l-2.26 2.26M6.76 17.24 4.5 19.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none"/></svg>
+        </button>
     </div>
   </nav>
 

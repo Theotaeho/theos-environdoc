@@ -40,6 +40,13 @@
   --accent:#8fae9c;        /* links only — desaturated sage */
   --brand:#4ea87c;         /* the one saturated note: the profile link row */
   --brand-hi:#63bd90;
+  --on-brand:#121614;      /* type that sits on top of a brand fill */
+  /* The hero gradient has to land on exactly the page colour so the photograph
+     dissolves with no seam. Kept as raw channels so the theme can swap it. */
+  --fade:18,22,20;
+  --hero-ink:#fff;                    /* type over the hero photograph */
+  --hero-ink-soft:rgba(255,255,255,.84);
+  color-scheme:dark;
 
   /* type scale */
   --t-display:clamp(2.9rem,6.8vw,5rem);
@@ -66,12 +73,49 @@
   --ease:cubic-bezier(.22,.61,.36,1);
 }
 
+/* The same page in daylight. Only the colour tokens change — every rule below
+   reads through them, so the layout and type are untouched. Dark stays the
+   default; this applies when the visitor asks for it. */
+:root[data-theme="light"]{
+  --paper:#f7f8f6;
+  --ink:#151916;
+  --body:#4d564f;
+  --body-strong:#2c342e;
+  --muted:#78827b;
+  --line:#d6dbd6;
+  --line-faint:#e6e9e5;
+  --deep:#e8ebe7;
+  --accent:#3d7057;       /* darkened so it holds contrast on a light ground */
+  --brand:#2f7d55;
+  --brand-hi:#276a48;
+  --on-brand:#ffffff;
+  --fade:247,248,246;
+  /* the gradient washes the photograph out toward the page colour, so the
+     type over it flips dark rather than white */
+  --hero-ink:#151916;
+  --hero-ink-soft:rgba(21,25,22,.78);
+  color-scheme:light;
+}
+/* The project colours were mixed for a dark ground; on white they need to come
+   down in lightness to stay legible as a 2px border and a filled pill. */
+:root[data-theme="light"] .page-research [data-filter="arctic"],
+:root[data-theme="light"] .page-research [data-group="arctic"]{--pill:#3d7fb5}
+:root[data-theme="light"] .page-research [data-filter="amazon"],
+:root[data-theme="light"] .page-research [data-group="amazon"]{--pill:#2f8a5d}
+:root[data-theme="light"] .page-research [data-filter="ecolpt"],
+:root[data-theme="light"] .page-research [data-group="ecolpt"]{--pill:#2f8b86}
+:root[data-theme="light"] .page-research [data-filter="exet"],
+:root[data-theme="light"] .page-research [data-group="exet"]{--pill:#a9711f}
+:root[data-theme="light"] .page-research [data-filter="iem"],
+:root[data-theme="light"] .page-research [data-group="iem"]{--pill:#6b58b8}
+:root[data-theme="light"] .filterbar-btn[data-filter="all"]{--pill:#4d564f}
+
 /* --------------------------------------------------------------- 2. base */
 
 *{margin:0;padding:0;box-sizing:border-box}
 
 /* tells the browser to render scrollbars and form controls dark too */
-html{color-scheme:dark;-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%}
 
 body{
   font-family:var(--font);
@@ -208,32 +252,31 @@ a:hover{border-bottom-color:var(--accent)}
   background:url('../Figures/Amazon_web.jpg') center 78%/cover no-repeat;
 }
 /* One gradient doing two jobs: it beds the type, and it lands on the exact
-   page colour so the photograph dissolves into the page with no seam.
-   The stops are rgb(18,22,20) — keep them in step with --paper. */
+   page colour so the photograph dissolves into the page with no seam. */
 .hero::after{
   content:"";position:absolute;inset:0;
   background:linear-gradient(180deg,
-    rgba(18,22,20,.24) 0%,
-    rgba(18,22,20,0)   28%,
-    rgba(18,22,20,.55) 60%,
-    rgba(18,22,20,.94) 88%,
-    rgb(18,22,20)      100%);
+    rgba(var(--fade),.24) 0%,
+    rgba(var(--fade),0)   28%,
+    rgba(var(--fade),.55) 60%,
+    rgba(var(--fade),.94) 88%,
+    rgb(var(--fade))      100%);
 }
 .hero-inner{
   position:relative;z-index:2;width:100%;
   max-width:var(--maxw-wide);margin:0 auto;
   padding:0 var(--s4) var(--s5);
 }
-.hero .label{color:rgba(255,255,255,.78);margin-bottom:var(--s3)}
+.hero .label{color:var(--hero-ink-soft);margin-bottom:var(--s3)}
 .hero h1{
-  color:#fff;
+  color:var(--hero-ink);
   font-size:var(--t-display);
   line-height:.98;
   letter-spacing:-.05em;
 }
 .hero-tag{
   margin-top:var(--s2);
-  color:rgba(255,255,255,.84);
+  color:var(--hero-ink-soft);
   font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;
   font-weight:700;
   line-height:1.9;
@@ -453,11 +496,11 @@ main{flex:1}
 .social-cv{
   display:inline-flex;align-items:center;justify-content:center;
   height:36px;padding:0 22px;border-radius:999px;
-  background:var(--brand);color:var(--paper);
+  background:var(--brand);color:var(--on-brand);
   font-size:1rem;font-weight:700;letter-spacing:.04em;
   transition:background-color .3s var(--ease),transform .3s var(--ease);
 }
-.social-cv:hover{background:var(--brand-hi);color:var(--paper);transform:translateY(-2px)}
+.social-cv:hover{background:var(--brand-hi);color:var(--on-brand);transform:translateY(-2px)}
 
 /* — figures — */
 .figure{margin:var(--s5) 0 0;max-width:var(--measure)}   /* same column as the prose */
@@ -643,7 +686,7 @@ main{flex:1}
 }
 .filterbar-btn.is-on{
   background:var(--pill);border-color:var(--pill);
-  color:var(--paper);font-weight:700;
+  color:var(--on-brand);font-weight:700;
 }
 .filterbar-btn.is-on:hover{
   background:color-mix(in srgb,var(--pill) 88%,#fff);
@@ -669,6 +712,31 @@ main{flex:1}
 .page-research [data-group="iem"]{--pill:#a99ae0}
 /* "All" stays neutral — it is the absence of a filter, not a sixth group. */
 .filterbar-btn[data-filter="all"]{--pill:var(--body-strong)}
+
+
+/* — theme switch — */
+/* Sits at the end of the nav — icon only, sized to the nav type so it reads as
+   one more item in the row rather than a widget bolted on. */
+.theme-toggle{
+  flex-shrink:0;
+  display:inline-flex;align-items:center;
+  margin-left:6px;padding:var(--s3) 10px;
+  background:none;border:none;cursor:pointer;
+  font-family:inherit;
+  font-size:1.03125rem;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--muted);
+  transition:color .3s var(--ease);
+}
+.theme-toggle:hover{color:var(--ink)}
+.theme-toggle svg{width:1em;height:1em;fill:currentColor;flex-shrink:0}
+/* one icon per theme; the other is folded away */
+.theme-toggle .icon-sun{display:none}
+:root[data-theme="light"] .theme-toggle .icon-sun{display:block}
+:root[data-theme="light"] .theme-toggle .icon-moon{display:none}
+
+@media(max-width:1100px){
+  .theme-toggle{padding:10px 10px 16px;margin-left:0}
+}
 
 /* ------------------------------------------------------------- 8. footer */
 
