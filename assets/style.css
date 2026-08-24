@@ -724,18 +724,25 @@ main{flex:1}
   background:none;border:none;cursor:pointer;
   font-family:inherit;
   font-size:1.03125rem;letter-spacing:.05em;text-transform:uppercase;
-  color:var(--muted);
+  color:var(--body);
   transition:color .3s var(--ease);
 }
 .theme-toggle:hover{color:var(--ink)}
-.theme-toggle svg{width:1em;height:1em;fill:currentColor;flex-shrink:0}
+.theme-toggle svg{width:1.15em;height:1.15em;fill:currentColor;flex-shrink:0}
 /* one icon per theme; the other is folded away */
 .theme-toggle .icon-sun{display:none}
 :root[data-theme="light"] .theme-toggle .icon-sun{display:block}
 :root[data-theme="light"] .theme-toggle .icon-moon{display:none}
 
+/* The stacked nav sets align-items:stretch, which blew the button out to the
+   full width of the bar and gave it a row of its own. Pin it beside the
+   wordmark instead, where it is findable and its hit area matches its size. */
 @media(max-width:1100px){
-  .theme-toggle{padding:10px 10px 16px;margin-left:0}
+  .nav-inner{position:relative}
+  .theme-toggle{
+    position:absolute;top:12px;right:0;
+    margin-left:0;padding:8px;
+  }
 }
 
 /* ------------------------------------------------------------- 8. footer */
