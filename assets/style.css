@@ -719,8 +719,13 @@ main{flex:1}
    one more item in the row rather than a widget bolted on. */
 .theme-toggle{
   flex-shrink:0;
-  display:inline-flex;align-items:center;
-  margin-left:6px;padding:var(--s3) 10px;
+  display:inline-flex;align-items:center;justify-content:center;
+  /* A square hit area centred in the bar. The nav links carry 24px of vertical
+     padding to set the bar height; borrowing it here stretched an icon-only
+     button into a 36×64 strip, which the focus ring then outlined. */
+  margin-left:6px;padding:0;
+  width:36px;height:36px;
+  border-radius:999px;
   background:none;border:none;cursor:pointer;
   font-family:inherit;
   font-size:1.03125rem;letter-spacing:.05em;text-transform:uppercase;
@@ -741,7 +746,7 @@ main{flex:1}
   .nav-inner{position:relative}
   .theme-toggle{
     position:absolute;top:12px;right:0;
-    margin-left:0;padding:8px;
+    margin-left:0;
   }
 }
 
